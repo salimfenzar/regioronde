@@ -7,7 +7,7 @@ const CONFIG = {
   email: "info@regioronde.nl",
   vestigingsplaats: "Breda",
   kvk: "",
-  privacyUrl: ""
+  privacyUrl: "privacy.html"
 };
 
 (function () {
