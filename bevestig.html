@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afspraak bevestigen | Periodiek onderhoud &amp; inspectie</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310141D'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23A3E635'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px 16px;
+      background: var(--bg-light);
+    }
+    .confirm-wrap {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .confirm-powered {
+      text-align: center;
+      margin-top: 16px;
+      font-size: .78rem;
+      color: var(--ink-subtle);
+    }
+    .confirm-powered a {
+      text-decoration: underline;
+    }
+    .pill-btn[disabled] {
+      opacity: .65;
+      cursor: wait;
+    }
+    .state-box {
+      padding: 28px 12px;
+      text-align: center;
+    }
+    .state-box h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .state-box p {
+      font-size: .9rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .spinner {
+      width: 26px;
+      height: 26px;
+      border: 3px solid var(--border);
+      border-top-color: var(--cobalt, #2563EB);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin .75s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .contact-fallback {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: .8rem;
+      color: var(--ink-subtle);
+      text-align: center;
+    }
+    .contact-fallback a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <main class="confirm-wrap">
+    <div class="demo-card">
+      <div class="demo-bar">
+        <div class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="demo-url" id="c-url">bevestig.regioronde.nl</div>
+        <span class="demo-tag" id="c-ref-tag">Uitnodiging</span>
+      </div>
+
+      <div class="demo-inner">
+        <!-- LAADSCHERM -->
+        <div id="state-loading" class="state-box">
+          <div class="spinner" aria-hidden="true"></div>
+          <h2>Uitnodiging ophalen…</h2>
+          <p>Een moment geduld, uw onderhoudsgegevens worden geladen.</p>
+        </div>
+
+        <!-- FOUTMELDING / ONGELDIGE LINK -->
+        <div id="state-error" class="state-box hidden">
+          <h2 id="err-title">Uitnodiging niet gevonden</h2>
+          <p id="err-text">Deze persoonlijke link is ongeldig of inmiddels verlopen. Neem gerust contact op met uw onderhouds- of inspectiebedrijf.</p>
+        </div>
+
+        <!-- HOOFDSCHERM MET KLANTGEGEVENS -->
+        <div id="state-content" class="hidden">
+          <div class="sender-head">
+            <div>
+              <div class="sender-title" id="c-aanbieder"></div>
+              <div class="sender-meta" id="c-sub"></div>
+            </div>
+            <span class="warn-pill" id="c-status-pill">Termijn verstreken</span>
+          </div>
+
+          <div class="client-summary">
+            <div class="client-summary-title" id="c-klant"></div>
+            <div class="summary-row"><span>Werkzaamheden</span><strong id="c-werk"></strong></div>
+            <div class="summary-row" id="row-laatst"><span>Laatste uitvoering</span><strong class="mono" id="c-laatst"></strong></div>
+            <div class="summary-row" id="row-omvang"><span>Omvang / locatie</span><strong id="c-omvang"></strong></div>
+          </div>
+
+          <!-- FORMULIER -->
+          <div id="c-form-state">
+            <span class="pref-caption" id="pref-label">Voorkeur dagdeel voor onze monteur of inspecteur:</span>
+            <div class="pref-row" role="group" aria-labelledby="pref-label">
+              <button type="button" class="pref-chip selected" aria-pressed="true" data-pref="Geen voorkeur">Geen voorkeur</button>
+              <button type="button" class="pref-chip" aria-pressed="false" data-pref="Ochtend">Ochtend</button>
+              <button type="button" class="pref-chip" aria-pressed="false" data-pref="Middag">Middag</button>
+            </div>
+            <input type="text" id="c-opmerking" class="demo-text-input" aria-label="Opmerking" placeholder="Optioneel: contactpersoon ter plaatse of bijzonderheden" />
+            <button type="button" id="c-submit-btn" class="pill-btn pill-primary pill-full">Ja, plan mij in voor de volgende regioronde</button>
+          </div>
+
+          <!-- BEVESTIGING -->
+          <div id="c-success-state" class="demo-done-box" aria-live="polite">
+            <strong id="c-done-title">Aanvraag doorgegeven aan onze planning</strong>
+            <p id="c-done-text">Bedankt. Wij nemen uw locatie mee in de eerstvolgende regioronde en sturen binnen 2 werkdagen een concreet datumvoorstel.</p>
+          </div>
+
+          <!-- TELEFOONNUMMER OPDRACHTGEVER (OPTIONEEL) -->
+          <div id="c-phone-wrap" class="contact-fallback hidden">
+            Liever even bellen? Bereik <span id="c-phone-name"></span> op <a id="c-phone-link" href="#"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="confirm-powered">
+      Planningsservice verzorgd door <a href="./">RegioRonde</a>
+    </p>
+  </main>
+
+  <script>
+    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycby30L9m9I-kRL6OfsuOKcaEvFgA7hpb8sRYEBE6xZk05yeLeyJ5gE6PNqXsFUBkhf_H/exec";
+
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var id = (params.get("id") || "").trim();
+
+      var elLoading = document.getElementById("state-loading");
+      var elError   = document.getElementById("state-error");
+      var elContent = document.getElementById("state-content");
+
+      function showError(title, text) {
+        elLoading.classList.add("hidden");
+        elContent.classList.add("hidden");
+        document.getElementById("err-title").textContent = title;
+        document.getElementById("err-text").textContent = text;
+        elError.classList.remove("hidden");
+      }
+
+      if (!id) {
+        showError("Geen persoonlijke code gevonden", "Open deze pagina via de persoonlijke link uit uw uitnodigingsmail of bericht.");
+        return;
+      }
+
+      document.getElementById("c-url").textContent = "bevestig.regioronde.nl/" + id;
+      document.getElementById("c-ref-tag").textContent = "Ref: " + id;
+
+      // 1. Klantgegevens ophalen via doGet
+      fetch(WEBHOOK_URL + "?id=" + encodeURIComponent(id))
+        .then(function (res) { return res.json(); })
+        .then(function (result) {
+          if (!result || result.status !== "ok" || !result.data) {
+            showError("Uitnodiging niet gevonden", "Deze code is niet (meer) bekend. Mogelijk is uw afspraak al verwerkt of is de proef afgerond.");
+            return;
+          }
+
+          var d = result.data;
+          document.title = "Inplannen " + (d.werk || "onderhoud") + " | " + (d.aanbieder || "RegioRonde");
+          document.getElementById("c-aanbieder").textContent = d.aanbieder || "Uw onderhoudspartner";
+          document.getElementById("c-sub").textContent       = d.sub || "Periodiek onderhoud & inspectie";
+          document.getElementById("c-klant").textContent     = d.klant || "Uw locatie";
+          document.getElementById("c-werk").textContent      = d.werk || "Periodieke controle";
+
+          if (d.laatst) {
+            document.getElementById("c-laatst").textContent = d.laatst;
+          } else {
+            document.getElementById("row-laatst").classList.add("hidden");
+          }
+
+          if (d.omvang) {
+            document.getElementById("c-omvang").textContent = d.omvang;
+          } else {
+            document.getElementById("row-omvang").classList.add("hidden");
+          }
+
+          if (d.telefoon) {
+            document.getElementById("c-phone-name").textContent = d.aanbieder || "kantoor";
+            var phoneLink = document.getElementById("c-phone-link");
+            phoneLink.textContent = d.telefoon;
+            phoneLink.href = "tel:" + d.telefoon.replace(/[^+\d]/g, "");
+            document.getElementById("c-phone-wrap").classList.remove("hidden");
+          }
+
+          // Al eerder bevestigd? Toon direct bevestigingsscherm
+          if ((d.status || "").toLowerCase() === "bevestigd") {
+            markConfirmed(d.tijdstip, d.voorkeur);
+          }
+
+          elLoading.classList.add("hidden");
+          elContent.classList.remove("hidden");
+        })
+        .catch(function () {
+          showError("Verbinding tijdelijk niet bereikbaar", "Vernieuw de pagina over enkele seconden nog eens.");
+        });
+
+      function markConfirmed(tijdstip, voorkeur) {
+        document.getElementById("c-form-state").classList.add("hidden");
+        document.getElementById("c-status-pill").textContent = "Aangemeld";
+        if (tijdstip) {
+          document.getElementById("c-done-title").textContent = "Uw aanvraag staat al ingepland";
+          document.getElementById("c-done-text").textContent =
+            "Op " + tijdstip + " hebben wij uw aanmelding ontvangen" +
+            (voorkeur ? " (voorkeur: " + voorkeur + ")" : "") +
+            ". Onze planning neemt spoedig contact op met een datumvoorstel.";
+        }
+        document.getElementById("c-success-state").classList.add("visible");
+      }
+
+      // 2. Voorkeur dagdeel kiezen
+      var gekozenVoorkeur = "Geen voorkeur";
+      document.querySelectorAll(".pref-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          gekozenVoorkeur = chip.getAttribute("data-pref");
+          document.querySelectorAll(".pref-chip").forEach(function (c) {
+            c.classList.toggle("selected", c === chip);
+            c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+          });
+        });
+      });
+
+      // 3. Bevestiging versturen via doPost
+      var submitBtn = document.getElementById("c-submit-btn");
+      submitBtn.addEventListener("click", function () {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Bezig met doorgeven…";
+
+        var payload = {
+          id: id,
+          voorkeur: gekozenVoorkeur,
+          opmerking: document.getElementById("c-opmerking").value.trim()
+        };
+
+        fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        })
+        .then(function () {
+          markConfirmed();
+        })
+        .catch(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Opnieuw proberen";
+          alert("Er ging iets mis met versturen. Probeer het nog eens.");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

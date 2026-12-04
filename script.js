@@ -41,7 +41,7 @@ const CONFIG = {
     reob: {
       badge: "REOB · NEN 2559",
       img: "/assets/fire.jpg",
-      url: "planning.uwbedrijf.nl/bevestig/van-dijk-bv",
+      url: "bevestig.regioronde.nl/k8m4x9",
       provider: "Van der Berg Brandbeveiliging B.V.",
       providerSub: "Erkend REOB-onderhoudsbedrijf · Regio Brabant",
       status: "Termijn verstreken",
@@ -53,7 +53,7 @@ const CONFIG = {
     scios: {
       badge: "SCIOS · Scope 8 & 10",
       img: "/assets/meterkast.jpg",
-      url: "planning.uwbedrijf.nl/bevestig/metaalwerk-jansen",
+      url: "bevestig.regioronde.nl/m3p7w2",
       provider: "Brabant Elektra Inspectie B.V.",
       providerSub: "SCIOS-gecertificeerd (Scope 8 & 10) · Regio Zuid",
       status: "Herinspectie vereist",
