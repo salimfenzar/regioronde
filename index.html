@@ -3,66 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RondePlan | Reactivatie voor REOB &amp; SCIOS Inspectiebedrijven</title>
-  <meta name="description" content="Haal slapende REOB- en SCIOS-klanten terug zonder nieuw softwarepakket. No-cure-no-pay proef op 30 tot 50 verlopen klanten, met verwerkersovereenkomst (AVG)." />
+  <title>RegioRonde | Verlopen REOB- en SCIOS-klanten terug in uw planning</title>
+  <meta name="description" content="Haal slapende REOB- en SCIOS-klanten terug zonder nieuw softwarepakket. No-cure-no-pay proef op 30 tot 50 verlopen klanten, inclusief AVG-verwerkersovereenkomst." />
   <meta name="theme-color" content="#10141D" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="nl_NL" />
-  <meta property="og:title" content="RondePlan | Verlopen klanten terug in uw planning" />
-  <meta property="og:description" content="No-cure-no-pay reactivatie voor REOB- en SCIOS-bedrijven. Proef met 30 tot 50 slapende klanten." />
+  <meta property="og:title" content="RegioRonde | Vergeten klanten terug in uw regioronde" />
+  <meta property="og:description" content="Wij benaderen uw verlopen REOB- en SCIOS-klanten onder uw eigen bedrijfsnaam. Geen boeking = €0 kosten." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310141D'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23A3E635'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-<script src="script.js" defer></script>
-  <script>
-    const CONFIG = {
-      werknaam: "RondePlan",
-      sublabelRegel1: "Onderhoud & Inspectie",
-      sublabelRegel2: "Klantreactivatie",
-      telefoonWeergave: "06 - 48640646",  
-      whatsappNummer: "31648640646",         
-      email: "info@rondeplan.nl",           
-      vestigingsplaats: "Breda",
-      kvk: "",                               
-      privacyUrl: ""                         
-    };
-  </script>
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Naar de inhoud</a>
 
   <div class="hero-wrapper" id="top">
-    <img class="hero-bg-img" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1800&q=80" alt="" width="1800" height="1200" fetchpriority="high" decoding="async" />
+    <img class="hero-bg-img" src="/assets/warehouse.jpg" alt="" width="1800" height="1200" fetchpriority="high" decoding="async" />
     <div class="hero-bg-overlay" aria-hidden="true"></div>
 
     <div class="hero-beacon" aria-hidden="true">
       <span class="beacon-dot"></span>
       <span class="beacon-line"></span>
-      <span class="beacon-text">NEN 2559 &amp; Scope 10<br />vervaldatums in beeld</span>
+      <span class="beacon-text">NEN 2559 &amp; Scope 8/10<br />verlopen termijnen</span>
     </div>
 
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#top" class="brand" aria-label="RondePlan, naar boven">
+        <a href="#top" class="brand" aria-label="RegioRonde, naar boven">
           <span class="brand-main">
-            <span class="brand-name" data-bind="werknaam">RondePlan</span>
-<svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <circle cx="6" cy="18" r="2.5" />
-  <circle cx="18" cy="6" r="2.5" />
-  <path d="M8.5 18H14a4 4 0 0 0 0-8H10a4 4 0 0 1 0-8h5.5" />
-</svg>      </span>
+            <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="18" r="2.5" />
+              <circle cx="18" cy="6" r="2.5" />
+              <path d="M8.5 18H14a4 4 0 0 0 0-8H10a4 4 0 0 1 0-8h5.5" />
+            </svg>
+            <span class="brand-name" data-bind="werknaam">RegioRonde</span>
+          </span>
           <span class="brand-divider" aria-hidden="true"></span>
           <span class="brand-sub"><span data-bind="sublabelRegel1">Onderhoud &amp; Inspectie</span><br /><span data-bind="sublabelRegel2">Klantreactivatie</span></span>
         </a>
 
         <nav aria-label="Hoofdnavigatie">
           <ul class="nav-links">
-            <li><a href="#voorbeeld">Voorbeeld</a></li>
+            <li><a href="#voorbeeld">Klantvoorbeeld</a></li>
             <li><a href="#werkwijze">Werkwijze</a></li>
-            <li><a href="#vragen">Privacy &amp; voorwaarden</a></li>
+            <li><a href="#rekentool">Omzet-check</a></li>
+            <li><a href="#vragen">Kosten &amp; AVG</a></li>
             <li><a href="#pilot">Contact</a></li>
           </ul>
         </nav>
@@ -72,28 +62,29 @@
 
     <div class="container hero-body">
       <div class="hero-copy">
-        <h1>Verlopen klanten<br />slapen nooit<span class="headline-dot">.</span></h1>
-        <p class="hero-italic">Haal slapende REOB- en SCIOS-klanten terug in uw planning, zonder nieuw softwarepakket. Wij benaderen uw verlopen relaties onder uw eigen bedrijfsnaam. Geen boeking betekent €0 kosten.</p>
+        <h1>Vergeten klanten<br />terug in de ronde<span class="headline-dot">.</span></h1>
+        <p class="hero-italic">U heeft oude REOB- of SCIOS-klanten in uw systeem staan die al te lang niet zijn geweest. Wij benaderen hen netjes onder uw eigen bedrijfsnaam en zetten bevestigde aanvragen klaar voor uw planner. Geen nieuwe afspraak = €0 kosten.</p>
         <div class="hero-pills">
           <a href="#pilot" class="pill-btn pill-primary">Test 30–50 oude klanten</a>
-          <a href="#voorbeeld" class="pill-btn pill-secondary">Bekijk de klantpagina</a>
+          <a href="#voorbeeld" class="pill-btn pill-secondary">Bekijk wat uw klant ziet</a>
         </div>
       </div>
     </div>
   </div>
 
   <main id="main">
+    <!-- SECTIE 1: KLANTVOORBEELD -->
     <section id="voorbeeld" class="section">
       <div class="container">
-        <div class="split-header">
-          <h2>Ontworpen voor<br />REOB &amp; SCIOS bedrijven</h2>
+        <div class="split-header reveal">
+          <h2>Geen nieuw pakket.<br />Wel volle regiorondes.</h2>
           <div class="split-header-right">
-            <p>Geen migratie van actieve contracten en geen gedoe met agenda-tijdsloten. Probeer hieronder zelf hoe uw klant met één klik een plek in uw volgende regioronde bevestigt.</p>
-            <a href="#pilot" class="outline-pill-btn">Vraag een vrijblijvende proef aan</a>
+            <p>Uw monteurs en kantoor blijven gewoon werken zoals ze gewend zijn. Rechts ziet u de exacte pagina die uw oude klant opent om met één klik aan te geven dat hij weer meeloopt in uw volgende ronde.</p>
+            <a href="#pilot" class="outline-pill-btn">Vrijblijvende proef bespreken</a>
           </div>
         </div>
 
-        <div class="tabs-bar">
+        <div class="tabs-bar reveal">
           <div class="niche-tabs" role="tablist" aria-label="Kies branche">
             <button type="button" role="tab" aria-selected="true" class="niche-tab active" data-niche="reob">REOB · Blusmiddelen (NEN 2559)</button>
             <button type="button" role="tab" aria-selected="false" class="niche-tab" data-niche="scios">SCIOS · Elektra (Scope 8 &amp; 10)</button>
@@ -104,15 +95,15 @@
           </div>
         </div>
 
-        <div class="showcase-grid">
+        <div class="showcase-grid reveal">
           <div class="visual-metric-card">
-            <img id="showcase-img" src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1000&q=80" alt="Technische inspectie op locatie" width="1000" height="667" loading="lazy" decoding="async" />
+            <img id="showcase-img" src="/assets/fire.jpg" alt="Technische inspectie op locatie" width="1000" height="667" loading="lazy" decoding="async" />
             <div class="visual-metric-overlay"></div>
             <div class="frosted-badge" id="showcase-badge">REOB · NEN 2559</div>
             <div class="visual-metric-bottom">
               <div class="metrics-row">
-                <div class="metric-item"><span class="metric-num">€0</span><span class="metric-desc">opstart- of vaste maandkosten</span></div>
-                <div class="metric-item"><span class="metric-num">30–50</span><span class="metric-desc">verlopen klanten in de proef</span></div>
+                <div class="metric-item"><span class="metric-num">€0</span><span class="metric-desc">vaste kosten of abonnement</span></div>
+                <div class="metric-item"><span class="metric-num">30–50</span><span class="metric-desc">slapende klanten als test</span></div>
               </div>
               <a href="#pilot" class="metric-corner-btn" aria-label="Start proef">↗</a>
             </div>
@@ -122,7 +113,7 @@
             <div class="demo-bar">
               <div class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></div>
               <div class="demo-url" id="demo-url">planning.uwbedrijf.nl/bevestig/van-dijk-bv</div>
-              <span class="demo-tag">Voorbeeld met fictieve gegevens</span>
+              <span class="demo-tag">Scherm voor uw eindklant</span>
             </div>
 
             <div class="demo-inner">
@@ -161,100 +152,300 @@
           </div>
         </div>
 
-        <div class="showcase-footer-row">
-          <p class="showcase-quote">Geen nieuw systeem en geen omschakeling voor monteurs of kantoor. Wij halen omzet terug uit oude klantenlijsten die anders blijven liggen.</p>
+        <div class="showcase-footer-row reveal">
+          <p class="showcase-quote">U hoeft geen administratie over te zetten en uw monteurs gebruiken geen nieuwe app. Wij halen simpelweg omzet terug uit bestaande klantenlijsten die nu blijven liggen.</p>
           <div class="showcase-author">
-            <strong>Volledige route-regie</strong>
-            <span>Uw eigen planner prikt de definitieve datum<br />in de bestaande regioronde</span>
+            <strong>100% regie bij uw eigen planner</strong>
+            <span>Uw planner kiest zelf de datum<br />die past in uw bestaande route</span>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- SECTIE 2: WERKWIJZE & PLANNER OUTPUT -->
     <section id="werkwijze" class="section section-white">
       <div class="container">
-        <div class="split-header">
-          <h2>Binnen 48 uur live,<br />met minimaal werk op kantoor</h2>
+        <div class="split-header reveal">
+          <h2>Binnen 48 uur gestart,<br />zonder werk op kantoor</h2>
           <div class="split-header-right">
-            <p>We testen uitsluitend op slapende klanten waarvan de termijn al voorbij is. Zo betaalt u nooit voor klanten die toch al zouden bellen.</p>
+            <p>We draaien uitsluitend op relaties waarvan de onderhouds- of keuringstermijn aantoonbaar voorbij is. Zo betaalt u nooit voor klanten die toch al zouden bellen.</p>
           </div>
         </div>
 
         <div class="steps-3">
-          <article class="clean-card">
-            <span class="step-num">01</span>
-            <h3>Selecteer 30–50 oude klanten</h3>
-            <p>U levert een simpele export aan van relaties van meer dan 15 maanden (NEN 2559) of meer dan 3 jaar (Scope 8/10) geleden. Vooraf tekenen we een AVG-verwerkersovereenkomst.</p>
+          <article class="clean-card reveal">
+            <span class="step-num">STAP 01</span>
+            <h3>Lever 30–50 verlopen klanten aan</h3>
+            <p>Een simpele Excel-export van relaties van meer dan 15 maanden (NEN 2559) of meer dan 3 jaar (Scope 8/10) geleden volstaat. Vooraf tekenen we een AVG-verwerkersovereenkomst.</p>
           </article>
-          <article class="clean-card">
-            <span class="step-num">02</span>
-            <h3>Opvolging onder uw naam</h3>
-            <p>Wij benaderen deze relaties namens uw bedrijf met een korte herinnering en één directe link om weer mee te gaan in uw volgende regioronde.</p>
+          <article class="clean-card reveal reveal-delay-1">
+            <span class="step-num">STAP 02</span>
+            <h3>Wij volgen op onder uw naam</h3>
+            <p>Uw relaties ontvangen een zakelijke herinnering namens uw bedrijf, met één directe link om deelname aan de eerstvolgende regioronde te bevestigen.</p>
           </article>
-          <article class="clean-card">
-            <span class="step-num">03</span>
-            <h3>Bevestigde aanvraag voor planning</h3>
-            <p>Zodra een klant klikt, ontvangt uw planner direct de melding met voorkeursdagdeel. U betaalt uitsluitend per teruggewonnen afspraak.</p>
+          <article class="clean-card reveal reveal-delay-2">
+            <span class="step-num">STAP 03</span>
+            <h3>Bevestigde klus voor uw planner</h3>
+            <p>Elke bevestiging komt direct binnen met voorkeursdagdeel en eventuele opmerkingen. U betaalt uitsluitend een vaste vergoeding per teruggewonnen afspraak.</p>
           </article>
         </div>
 
-        <div id="planner-output" class="planner-strip">
+        <div id="planner-output" class="planner-strip reveal">
           <div class="planner-strip-copy">
-            <span class="mono-label">Melding naar uw planner</span>
-            <h3>Uw planner houdt de volledige controle over de route</h3>
-            <p>Klanten kiezen geen losse agenda-tijdsloten die uw monteur kriskras door de provincie sturen, maar bevestigen hun deelname aan uw volgende regioronde.</p>
+            <span class="mono-label">Output voor uw planning</span>
+            <h3>Geen losse tijdsloten die uw route verstoren</h3>
+            <p>Als klanten zelf een tijdstip prikken, rijdt uw monteur kriskras door de regio. Daarom vragen wij alleen om een voorkeursdagdeel en prikt uw eigen planner de definitieve datum.</p>
           </div>
           <div class="planner-log-box">
-            <div class="log-header" id="planner-badge">Wacht op voorbeeldklik</div>
-            <pre id="planner-preview" aria-live="polite">Klik in de demo hierboven op "Ja, plan mij in" om de melding voor uw planner te bekijken.</pre>
+            <div class="log-header" id="planner-badge">Voorbeeldmelding planner</div>
+            <pre id="planner-preview" aria-live="polite">Klik hierboven in het voorbeeld op "Ja, plan mij in" om te zien welke melding uw planner ontvangt.</pre>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- SECTIE 3: INTERACTIEVE OMZET-CALCULATOR (DONKERE CONTRASTBAND) -->
+    <section id="rekentool" class="section section-dark">
+      <div class="container">
+        <div class="split-header reveal">
+          <div>
+            <span class="mono-label mono-mint">SNELLE REKENSOM</span>
+            <h2>Hoeveel omzet ligt er stil in uw oude lijst?</h2>
+          </div>
+          <div class="split-header-right">
+            <p>Schuif hieronder met uw eigen aantallen. We rekenen bewust voorzichtig met <strong>20% teruggewonnen klanten</strong> uit een verlopen Excel-lijst.</p>
+            <div class="preset-row">
+              <button type="button" class="preset-btn active" data-clients="40" data-value="275">REOB gemiddelde</button>
+              <button type="button" class="preset-btn" data-clients="40" data-value="650">SCIOS Scope 10 gemiddelde</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-grid reveal">
+          <div class="calc-controls">
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="calc-clients">Aantal verlopen klanten in proeflijst</label>
+                <strong class="mono-big"><span id="calc-clients-out">40</span> klanten</strong>
+              </div>
+              <input type="range" id="calc-clients" min="20" max="150" step="5" value="40" />
+              <div class="slider-ticks">
+  <span style="--pos: 0">20</span>
+  <span style="--pos: 0.2308">50 (proef)</span>
+  <span style="--pos: 0.6154">100</span>
+  <span style="--pos: 1">150</span>
+</div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-head">
+                <label for="calc-value">Gemiddelde factuurwaarde per klus</label>
+                <strong class="mono-big">€ <span id="calc-value-out">275</span></strong>
+              </div>
+              <input type="range" id="calc-value" min="150" max="1500" step="25" value="275" />
+              <div class="slider-ticks">
+  <span style="--pos: 0">€ 150</span>
+  <span style="--pos: 0.2593">€ 500</span>
+  <span style="--pos: 0.6296">€ 1.000</span>
+  <span style="--pos: 1">€ 1.500</span>
+</div>
+            </div>
+          </div>
+
+          <div class="calc-result-card">
+            <span class="mono-label mono-mint">CONSERVATIEVE SCHATTING (20% REACTIVATIE)</span>
+            <div class="calc-big-revenue" id="calc-revenue-out">€ 2.200</div>
+            <p class="calc-sub-text">Directe extra omzet uit klanten die u al had afgeschreven.</p>
+
+            <div class="calc-stats-row">
+              <div class="calc-stat">
+                <span class="calc-stat-label">Teruggewonnen klussen</span>
+                <strong id="calc-bookings-out">8 afspraken</strong>
+              </div>
+              <div class="calc-stat">
+                <span class="calc-stat-label">Uw vaste kosten vooraf</span>
+                <strong class="text-mint">€ 0</strong>
+              </div>
+            </div>
+
+            <a href="#pilot" class="pill-btn pill-primary pill-full">Start deze proef zonder risico →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTIE 4: VISUELE 14-DAGEN PILOT TIJDLIJN -->
+    <section id="tijdlijn" class="section section-white">
+      <div class="container">
+        <div class="split-header reveal">
+          <h2>Van eerste kennismaking tot resultaat in 14 dagen</h2>
+          <div class="split-header-right">
+            <p>Geen maandenlange implementatie. Binnen twee weken ziet u zwart-op-wit of uw slapende klantenbestand weer gaat lopen.</p>
+          </div>
+        </div>
+
+        <div class="timeline-track reveal">
+          <div class="timeline-line" aria-hidden="true"></div>
+
+          <div class="timeline-step">
+            <div class="timeline-node"><span>01</span></div>
+            <span class="timeline-day">DAG 1</span>
+            <h3>AVG &amp; proeflijst</h3>
+            <p>We tekenen de 1-pagina AVG-overeenkomst en u stuurt een Excel-export van 30–50 oude klanten.</p>
+          </div>
+
+          <div class="timeline-step">
+            <div class="timeline-node"><span>02</span></div>
+            <span class="timeline-day">DAG 2</span>
+            <h3>Opzet onder uw naam</h3>
+            <p>Wij schonen de lijst op, maken uw eigen bevestigingspagina klaar en leggen de tekst ter akkoord voor.</p>
+          </div>
+
+          <div class="timeline-step">
+            <div class="timeline-node"><span>03</span></div>
+            <span class="timeline-day">DAG 3 – 10</span>
+            <h3>Opvolging &amp; boekingen</h3>
+            <p>De herinneringen gaan eruit. Elke klant die bevestigt, staat direct in de inbox van uw planner.</p>
+          </div>
+
+          <div class="timeline-step">
+            <div class="timeline-node timeline-node-accent"><span>04</span></div>
+            <span class="timeline-day">DAG 14</span>
+            <h3>Evaluatie &amp; resultaat</h3>
+            <p>We tellen de bevestigde afspraken. Tevreden? Dan schalen we op. Geen resultaat? Dan betaalt u €0.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTIE 5: HELDERE AFSPRAKEN (VISUELE AVG-KAART + ACCORDEON) -->
     <section id="vragen" class="section">
       <div class="container">
-        <div class="split-header">
-          <h2>Duidelijke afspraken<br />vooraf</h2>
+        <div class="split-header reveal">
+          <h2>Heldere afspraken<br />zonder kleine lettertjes</h2>
           <div class="split-header-right">
-            <p>De vier belangrijkste vragen over kosten, privacy (AVG) en aansluiting op uw huidige werkwijze.</p>
-          </div>
+<p>U wilt vooraf twee dingen zeker weten: blijven uw klantgegevens veilig en zit u nergens aan vast? Hieronder leest u hoe we dat regelen.</p>          </div>
         </div>
 
-        <div class="faq-2col">
-          <article class="clean-card">
-            <h3>Wat kost de proef van 30 tot 50 klanten?</h3>
-            <p>Tijdens de proef betaalt u <strong>€0 opstartkosten en €0 abonnement</strong>. We spreken vooraf schriftelijk één vast bedrag per teruggewonnen afspraak af, passend bij uw orderwaarde. Levert het niets op, dan betaalt u niets.</p>
-          </article>
-          <article class="clean-card">
-            <h3>Hoe zit het met de AVG en klantgegevens?</h3>
-            <p>Uw klantenbestand blijft uw eigendom. Vooraf tekenen we een standaard <strong>AVG-verwerkersovereenkomst</strong>. We benaderen uitsluitend bestaande relaties namens u en verwijderen de proeflijst direct als u stopt.</p>
-          </article>
-          <article class="clean-card">
-            <h3>Moeten monteurs of kantoor overstappen?</h3>
-            <p>Nee. Er is geen koppeling met uw huidige pakket nodig en monteurs gebruiken geen nieuwe app. Bevestigde aanvragen komen direct in uw eigen inbox of planningsoverzicht.</p>
-          </article>
-          <article class="clean-card">
-            <h3>Betaal ik voor klanten die toch al zouden bellen?</h3>
-            <p>Nee. Daarom testen we uitsluitend op <strong>slapende klanten</strong> waarvan de termijn al verstreken is. Elke aanvraag loopt via uw eigen unieke link, zodat aantoonbaar is welke afspraken uit de campagne komen.</p>
-          </article>
+        <div class="agreements-grid">
+          <!-- Linker visuele zekerheidskaart -->
+          <aside class="trust-sheet reveal">
+            <div class="trust-sheet-top">
+              <div class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </div>
+              <div>
+                <span class="mono-label">GARANTIE &amp; PRIVACY (ART. 28 AVG)</span>
+                <h3>Uw data blijft 100% van u</h3>
+              </div>
+            </div>
+
+            <ul class="trust-checklist">
+              <li>
+                <span class="check-badge" aria-hidden="true">✓</span>
+                <div>
+                  <strong>1-pagina AVG-verwerkersovereenkomst</strong>
+                  <span>Standaard getekend vóórdat u één klantnaam deelt.</span>
+                </div>
+              </li>
+              <li>
+                <span class="check-badge" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Verwijdering binnen 7 dagen</strong>
+                  <span>Na de proef wissen we uw Excel-lijst aantoonbaar uit alle systemen.</span>
+                </div>
+              </li>
+              <li>
+                <span class="check-badge" aria-hidden="true">✓</span>
+                <div>
+                  <strong>No-cure-no-pay zonder abonnement</strong>
+                  <span>Geen opstartkosten en geen maandelijkse licenties tijdens de test.</span>
+                </div>
+              </li>
+              <li>
+                <span class="check-badge" aria-hidden="true">✓</span>
+                <div>
+                  <strong>Nul ICT-koppeling nodig</strong>
+                  <span>Werkt naast OutSmart, Inspect4All, Tooltagger of gewoon Excel.</span>
+                </div>
+              </li>
+            </ul>
+          </aside>
+
+          <!-- Rechter interactief accordeon -->
+          <div class="faq-accordion reveal reveal-delay-1">
+            <div class="faq-item open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span>Wat kost de proef met 30 tot 50 klanten?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <p>Tijdens de proef betaalt u <strong>€0 opstartkosten en €0 abonnement</strong>. Vooraf spreken we schriftelijk één vast bedrag per teruggewonnen afspraak af, afgestemd op uw gemiddelde orderwaarde. Levert het geen boeking op? Dan kost het u niets.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Hoe zit het met de AVG en klantgegevens?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <p>Uw klantenbestand blijft volledig uw eigendom. Vooraf tekenen we een <strong>AVG-verwerkersovereenkomst</strong>. Wij benaderen uitsluitend de door u aangeleverde bestaande relaties namens uw bedrijf en verwijderen de lijst direct na afloop.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Moeten we iets koppelen met onze huidige software?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <p>Nee. Een losse Excel- of CSV-lijst is genoeg om te starten. U hoeft geen ICT-koppeling te bouwen en uw monteurs of inspecteurs werken gewoon door met hun huidige werkbonnen of app.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Hoe weet ik zeker dat een afspraak via jullie komt?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <p>We selecteren alleen <strong>slapende klanten</strong> waarvan de termijn al ruim verstreken is (&gt;15 maanden bij NEN 2559, &gt;3 jaar bij Scope 8/10). Elke klant klikt via een unieke link, waardoor iedere bevestiging zwart-op-wit aan de actie gekoppeld is.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Wat gebeurt er als de proef slaagt?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <p>U zit nergens aan vast. Als de proef aantoonbaar omzet oplevert, bespreken we samen of we de rest van uw slapende bestand opschonen of een vaste maandelijkse opvolging inrichten.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- SECTIE 6: PILOT AANVRAGEN -->
     <section id="pilot" class="section section-white">
       <div class="container pilot-split">
-        <div class="pilot-left">
-          <h2>Start vrijblijvend met 30 tot 50 oude klanten</h2>
-          <p>Laat uw gegevens achter of stuur direct een bericht. U ontvangt onze verwerkersovereenkomst van één pagina en we plannen een kort gesprek van 10 minuten in.</p>
+        <div class="pilot-left reveal">
+          <span class="mono-label">VRIJBLIJVENDE PROEF</span>
+          <h2>Benieuwd hoeveel omzet er nog in uw oude lijst zit?</h2>
+          <p>Laat uw gegevens achter of stuur direct een WhatsApp-bericht. U ontvangt onze 1-pagina AVG-verwerkersovereenkomst en we bespreken in 10 minuten welke oude klanten geschikt zijn.</p>
           <div class="contact-direct">
-            <span class="mono-label">Direct contact in <span data-bind="vestigingsplaats">Breda</span></span>
-            <a id="direct-tel-link" href="tel:+31612345678" class="contact-big" data-bind="telefoonWeergave">06 - 1234 5678</a>
-            <a id="direct-mail-link" href="mailto:info@rondeplan.nl" class="contact-mail" data-bind="email">info@rondeplan.nl</a>
+            <span class="mono-label">Direct contact · <span data-bind="vestigingsplaats">Breda</span></span>
+            <a id="direct-tel-link" href="tel:+31648640646" class="contact-big" data-bind="telefoonWeergave">06 - 48640646</a>
+            <a id="direct-mail-link" href="mailto:info@regioronde.nl" class="contact-mail" data-bind="email">info@regioronde.nl</a>
           </div>
         </div>
 
-        <div class="clean-card form-box">
+        <div class="clean-card form-box reveal reveal-delay-1">
           <form id="pilot-form">
             <div class="input-row">
               <div class="input-group">
@@ -263,7 +454,7 @@
               </div>
               <div class="input-group">
                 <label for="bedrijf">Bedrijfsnaam *</label>
-                <input type="text" id="bedrijf" required autocomplete="organization" placeholder="Bijv. De Groot Veiligheid B.V." />
+                <input type="text" id="bedrijf" required autocomplete="organization" placeholder="Bijv. De Groot Brandbeveiliging B.V." />
               </div>
             </div>
             <div class="input-row">
@@ -284,7 +475,7 @@
               <button type="button" id="btn-send-wa" class="pill-btn pill-primary">Stuur via WhatsApp</button>
               <button type="button" id="btn-send-mail" class="outline-pill-btn">Stuur per e-mail</button>
             </div>
-            <p class="form-subnote">Geen abonnement · Inclusief standaard AVG-verwerkersovereenkomst. Uw gegevens gebruiken wij alleen om op uw aanvraag te reageren.</p>
+            <p class="form-subnote">Geen abonnement · Vooraf een AVG-verwerkersovereenkomst · Alleen betalen bij resultaat.</p>
           </form>
         </div>
       </div>
@@ -294,12 +485,12 @@
   <footer class="site-footer">
     <div class="container footer-row">
       <div>
-        <strong data-bind="werknaam">RondePlan</strong> · <span data-bind="vestigingsplaats">Breda</span> <span id="footer-kvk" hidden></span>
+        <strong data-bind="werknaam">RegioRonde</strong> · <span data-bind="vestigingsplaats">Breda</span> <span id="footer-kvk" hidden></span>
       </div>
       <div class="footer-links">
         <a id="footer-privacy" href="#" hidden>Privacyverklaring</a>
-        <a id="footer-tel" href="tel:+31612345678" data-bind="telefoonWeergave">06 - 1234 5678</a>
-        <a id="footer-mail" href="mailto:info@rondeplan.nl" data-bind="email">info@rondeplan.nl</a>
+        <a id="footer-tel" href="tel:+31648640646" data-bind="telefoonWeergave">06 - 48640646</a>
+        <a id="footer-mail" href="mailto:info@regioronde.nl" data-bind="email">info@regioronde.nl</a>
       </div>
     </div>
   </footer>
