@@ -109,44 +109,114 @@
             </div>
           </div>
 
-          <div class="demo-card">
-            <div class="demo-bar">
-              <div class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <div class="demo-url" id="demo-url">bevestig.regioronde.nl/k8m4x9</div>
-              <span class="demo-tag">Scherm voor uw eindklant</span>
+          <div class="demo-card portal-demo-card">
+            <div class="portal-demo-bar">
+              <div class="portal-demo-brand">
+                <span class="portal-demo-dot" aria-hidden="true"></span>
+                <span>Planningsportaal · Onderhoud &amp; inspectie</span>
+              </div>
+              <span class="portal-demo-ref mono" id="demo-url">regioronde.nl/bevestig?id=k8m4x9</span>
             </div>
 
-            <div class="demo-inner">
-              <div class="sender-head">
-                <div>
-                  <div class="sender-title" id="demo-provider">Van der Berg Brandbeveiliging B.V.</div>
-                  <div class="sender-meta" id="demo-provider-sub">Erkend REOB-onderhoudsbedrijf · Regio Brabant</div>
+            <div class="portal-demo-body">
+              <!-- BOVENBLOK: OPDRACHTGEVER & LOCATIE -->
+              <div class="portal-demo-context">
+                <div class="portal-demo-provider">
+                  <div class="portal-demo-avatar" id="demo-avatar" aria-hidden="true">VB</div>
+                  <div>
+                    <div class="sender-title" id="demo-provider">Van der Berg Brandbeveiliging B.V.</div>
+                    <div class="sender-meta" id="demo-provider-sub">Erkend REOB-onderhoudsbedrijf · Regio Brabant</div>
+                  </div>
                 </div>
-                <span class="warn-pill" id="demo-status-pill">Termijn verstreken</span>
-              </div>
 
-              <div class="client-summary">
-                <div class="client-summary-title" id="demo-client-name">Van Dijk Logistiek B.V. — Breda</div>
-                <div class="summary-row"><span>Werkzaamheden</span><strong id="demo-work-type">Jaarlijks NEN 2559-onderhoud</strong></div>
-                <div class="summary-row"><span>Laatste uitvoering</span><strong class="mono" id="demo-last-date">Mei 2025 (19 mnd geleden)</strong></div>
-                <div class="summary-row"><span>Omvang</span><strong id="demo-scope">14 blusmiddelen &amp; 2 haspels</strong></div>
-              </div>
-
-              <div id="demo-form-state">
-                <span class="pref-caption" id="pref-label">Voorkeur dagdeel voor onze monteur of inspecteur:</span>
-                <div class="pref-row" id="pref-options" role="group" aria-labelledby="pref-label">
-                  <button type="button" class="pref-chip selected" aria-pressed="true" data-pref="Geen voorkeur">Geen voorkeur</button>
-                  <button type="button" class="pref-chip" aria-pressed="false" data-pref="Ochtend">Ochtend</button>
-                  <button type="button" class="pref-chip" aria-pressed="false" data-pref="Middag">Middag</button>
+                <div class="client-summary portal-demo-summary">
+                  <div class="client-summary-title" id="demo-client-name">Van Dijk Logistiek B.V. — Breda</div>
+                  <div class="summary-row"><span>Werkzaamheden</span><strong id="demo-work-type">Jaarlijks NEN 2559-onderhoud</strong></div>
+                  <div class="summary-row"><span>Laatste uitvoering</span><strong class="mono" id="demo-last-date">Mei 2025 (19 mnd geleden)</strong></div>
+                  <div class="summary-row"><span>Omvang</span><strong id="demo-scope">14 blusmiddelen &amp; 2 brandslanghaspels</strong></div>
                 </div>
-                <input type="text" id="demo-note" class="demo-text-input" aria-label="Opmerking" placeholder="Optioneel: contactpersoon ter plaatse of bijzonderheden" />
-                <button type="button" id="demo-confirm-btn" class="pill-btn pill-primary pill-full">Ja, plan mij in voor de volgende regioronde</button>
               </div>
 
-              <div id="demo-success-state" class="demo-done-box" aria-live="polite">
-                <strong>Aanvraag doorgegeven aan uw planner</strong>
-                <p>Bedankt. Onze planner neemt uw locatie mee in de eerstvolgende regioronde en stuurt binnen 2 werkdagen een concreet datumvoorstel.</p>
-                <button type="button" class="reset-link" id="demo-reset-btn">Voorbeeld resetten</button>
+              <!-- ONDERBLOK: INTERACTIEF INVULSCHERM -->
+              <div class="portal-demo-action">
+                <div class="sender-head">
+                  <div>
+                    <div class="portal-demo-heading" id="demo-action-title">Ronde inplannen</div>
+                    <div class="sender-meta" id="demo-action-sub">Kies in 20 seconden wanneer onze monteur het beste langs kan komen.</div>
+                  </div>
+                  <span class="warn-pill" id="demo-status-pill">Nog in te plannen</span>
+                </div>
+
+                <div id="demo-form-state">
+                  <span class="pref-caption" id="pref-label">1. Voorkeur dagdeel</span>
+                  <div class="pref-row portal-pref-grid" id="pref-options" role="group" aria-labelledby="pref-label">
+                    <button type="button" class="pref-chip portal-pref-card selected" aria-pressed="true" data-pref="Geen voorkeur">
+                      <span class="portal-pref-icon" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      </span>
+                      <span>
+                        <strong class="portal-pref-title">Geen voorkeur</strong>
+                        <small class="portal-pref-sub">Snelste plek in ronde</small>
+                      </span>
+                    </button>
+
+                    <button type="button" class="pref-chip portal-pref-card" aria-pressed="false" data-pref="Ochtend">
+                      <span class="portal-pref-icon" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>
+                      </span>
+                      <span>
+                        <strong class="portal-pref-title">Ochtend</strong>
+                        <small class="portal-pref-sub">08:00 – 12:00 uur</small>
+                      </span>
+                    </button>
+
+                    <button type="button" class="pref-chip portal-pref-card" aria-pressed="false" data-pref="Middag">
+                      <span class="portal-pref-icon" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                      </span>
+                      <span>
+                        <strong class="portal-pref-title">Middag</strong>
+                        <small class="portal-pref-sub">12:00 – 17:00 uur</small>
+                      </span>
+                    </button>
+                  </div>
+
+                  <div class="portal-demo-field">
+                    <div class="portal-demo-label-row" id="demo-days-label">
+                      <span>2. Voorkeur werkdagen</span>
+                      <small>Optioneel</small>
+                    </div>
+                    <div class="portal-day-row" role="group" aria-labelledby="demo-days-label">
+                      <button type="button" class="portal-day-chip" aria-pressed="false" data-day="Ma">Ma</button>
+                      <button type="button" class="portal-day-chip" aria-pressed="false" data-day="Di">Di</button>
+                      <button type="button" class="portal-day-chip" aria-pressed="false" data-day="Wo">Wo</button>
+                      <button type="button" class="portal-day-chip" aria-pressed="false" data-day="Do">Do</button>
+                      <button type="button" class="portal-day-chip" aria-pressed="false" data-day="Vr">Vr</button>
+                    </div>
+                  </div>
+
+                  <div class="portal-demo-field">
+                    <div class="portal-demo-label-row">
+                      <span>3. Praktische gegevens</span>
+                      <small>Optioneel</small>
+                    </div>
+                    <input type="text" id="demo-contact" class="demo-text-input portal-demo-input-sm" aria-label="Contactpersoon ter plaatse" placeholder="Contactpersoon ter plaatse (bijv. naam of receptie)" />
+                    <input type="text" id="demo-note" class="demo-text-input" aria-label="Opmerking" placeholder="Bijzonderheden, toegang of gewijzigd aantal blusmiddelen" />
+                  </div>
+
+                  <button type="button" id="demo-confirm-btn" class="pill-btn pill-primary pill-full portal-submit-btn">Ja, plan mij in voor de volgende regioronde →</button>
+                  <p class="portal-demo-reassure">✓ U ontvangt eerst een concreet datumvoorstel voordat de afspraak definitief is.</p>
+                </div>
+
+                <div id="demo-success-state" class="demo-done-box" aria-live="polite">
+                  <strong>✓ Aanvraag doorgegeven aan de planning</strong>
+                  <p>Bedankt. Wij nemen uw locatie mee in de eerstvolgende regioronde en sturen binnen 2 werkdagen een concreet datumvoorstel.</p>
+                  <div class="portal-receipt">
+                    <div class="portal-receipt-row"><span>Doorgegeven voorkeur</span><strong id="demo-r-pref">Geen voorkeur</strong></div>
+                    <div class="portal-receipt-row" id="demo-r-note-row" hidden><span>Gegevens</span><strong id="demo-r-note"></strong></div>
+                  </div>
+                  <button type="button" class="reset-link" id="demo-reset-btn">Voorbeeld resetten</button>
+                </div>
               </div>
             </div>
           </div>
@@ -230,11 +300,11 @@
               </div>
               <input type="range" id="calc-clients" min="20" max="150" step="5" value="40" />
               <div class="slider-ticks">
-  <span style="--pos: 0">20</span>
-  <span style="--pos: 0.2308">50 (proef)</span>
-  <span style="--pos: 0.6154">100</span>
-  <span style="--pos: 1">150</span>
-</div>
+                <span style="--pos: 0">20</span>
+                <span style="--pos: 0.2308">50 (proef)</span>
+                <span style="--pos: 0.6154">100</span>
+                <span style="--pos: 1">150</span>
+              </div>
             </div>
 
             <div class="slider-group">
@@ -244,11 +314,11 @@
               </div>
               <input type="range" id="calc-value" min="150" max="1500" step="25" value="275" />
               <div class="slider-ticks">
-  <span style="--pos: 0">€ 150</span>
-  <span style="--pos: 0.2593">€ 500</span>
-  <span style="--pos: 0.6296">€ 1.000</span>
-  <span style="--pos: 1">€ 1.500</span>
-</div>
+                <span style="--pos: 0">€ 150</span>
+                <span style="--pos: 0.2593">€ 500</span>
+                <span style="--pos: 0.6296">€ 1.000</span>
+                <span style="--pos: 1">€ 1.500</span>
+              </div>
             </div>
           </div>
 
@@ -324,11 +394,11 @@
         <div class="split-header reveal">
           <h2>Heldere afspraken<br />zonder kleine lettertjes</h2>
           <div class="split-header-right">
-<p>U wilt vooraf twee dingen zeker weten: blijven uw klantgegevens veilig en zit u nergens aan vast? Hieronder leest u hoe we dat regelen.</p>          </div>
+            <p>U wilt vooraf twee dingen zeker weten: blijven uw klantgegevens veilig en zit u nergens aan vast? Hieronder leest u hoe we dat regelen.</p>
+          </div>
         </div>
 
         <div class="agreements-grid">
-          <!-- Linker visuele zekerheidskaart -->
           <aside class="trust-sheet reveal">
             <div class="trust-sheet-top">
               <div class="trust-icon" aria-hidden="true">
@@ -375,7 +445,6 @@
             </ul>
           </aside>
 
-          <!-- Rechter interactief accordeon -->
           <div class="faq-accordion reveal reveal-delay-1">
             <div class="faq-item open">
               <button type="button" class="faq-trigger" aria-expanded="true">
@@ -383,7 +452,8 @@
                 <span class="faq-plus" aria-hidden="true"></span>
               </button>
               <div class="faq-panel">
-<p>U betaalt <strong>€0 opstartkosten en zit nergens aan vast</strong>. Vooraf spreken we schriftelijk één vast bedrag per teruggewonnen afspraak af, passend bij uw gemiddelde orderwaarde. Levert de proef niets op? Dan betaalt u niets.</p>              </div>
+                <p>U betaalt <strong>€0 opstartkosten en zit nergens aan vast</strong>. Vooraf spreken we schriftelijk één vast bedrag per teruggewonnen afspraak af, passend bij uw gemiddelde orderwaarde. Levert de proef niets op? Dan betaalt u niets.</p>
+              </div>
             </div>
 
             <div class="faq-item">
@@ -416,7 +486,7 @@
               </div>
             </div>
 
-                   <div class="faq-item">
+            <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false">
                 <span>Moet ik toegang geven tot mijn e-mail of software, en wat krijgen mijn klanten te zien?</span>
                 <span class="faq-plus" aria-hidden="true"></span>
@@ -425,7 +495,6 @@
                 <p>Nee, u hoeft geen wachtwoorden, koppelingen of toegang tot uw mail te geven, alleen een simpele Excel-export. Wij sturen de herinneringen transparant namens uw planning, met uw eigen bedrijfsnaam en telefoonnummer erin. Voordat er één klant wordt benaderd, sturen we eerst een testbericht naar uw eigen inbox ter goedkeuring.</p>
               </div>
             </div>
-            
 
             <div class="faq-item">
               <button type="button" class="faq-trigger" aria-expanded="false">

@@ -36,15 +36,16 @@ const CONFIG = {
     $("footer-privacy").hidden = false;
   }
 
-  // 2. Interactieve klantdemo
+  // 2. Interactieve klantdemo (gesynchroniseerd met bevestig.html)
   var DEMO = {
     reob: {
       badge: "REOB · NEN 2559",
       img: "assets/fire.jpg",
-      url: "bevestig.regioronde.nl/k8m4x9",
+      url: "regioronde.nl/bevestig?id=k8m4x9",
+      avatar: "VB",
       provider: "Van der Berg Brandbeveiliging B.V.",
       providerSub: "Erkend REOB-onderhoudsbedrijf · Regio Brabant",
-      status: "Termijn verstreken",
+      status: "Nog in te plannen",
       client: "Van Dijk Logistiek B.V. — Breda",
       workType: "Jaarlijks NEN 2559-onderhoud",
       lastDate: "Mei 2025 (19 mnd geleden)",
@@ -53,10 +54,11 @@ const CONFIG = {
     scios: {
       badge: "SCIOS · Scope 8 & 10",
       img: "assets/meterkast.jpg",
-      url: "bevestig.regioronde.nl/m3p7w2",
+      url: "regioronde.nl/bevestig?id=m3p7w2",
+      avatar: "BE",
       provider: "Brabant Elektra Inspectie B.V.",
       providerSub: "SCIOS-gecertificeerd (Scope 8 & 10) · Regio Zuid",
-      status: "Herinspectie vereist",
+      status: "Nog in te plannen",
       client: "Metaalwerk Jansen B.V. — Oosterhout",
       workType: "Periodieke SCIOS Scope 10-herinspectie",
       lastDate: "Juli 2023 (3 jaar en 5 mnd geleden)",
@@ -71,10 +73,30 @@ const CONFIG = {
   var successState = $("demo-success-state");
   var preview = $("planner-preview");
   var badge = $("planner-badge");
+  var statusPill = $("demo-status-pill");
+  var actionTitle = $("demo-action-title");
+  var actionSub = $("demo-action-sub");
 
   function resetDemo() {
+    var d = DEMO[active];
     formState.style.display = "block";
     successState.classList.remove("visible");
+
+    if (statusPill) {
+      statusPill.textContent = d.status;
+      statusPill.classList.remove("is-ok");
+    }
+    if (actionTitle) actionTitle.textContent = "Ronde inplannen";
+    if (actionSub) actionSub.textContent = "Kies in 20 seconden wanneer onze monteur het beste langs kan komen.";
+
+    document.querySelectorAll(".portal-day-chip").forEach(function (c) {
+      c.classList.remove("selected");
+      c.setAttribute("aria-pressed", "false");
+    });
+
+    if ($("demo-contact")) $("demo-contact").value = "";
+    if ($("demo-note")) $("demo-note").value = "";
+
     badge.textContent = "Voorbeeldmelding planner";
     preview.textContent = 'Klik hierboven in het voorbeeld op "Ja, plan mij in" om te zien welke melding uw planner ontvangt.';
   }
@@ -90,9 +112,9 @@ const CONFIG = {
     $("showcase-badge").textContent = d.badge;
     $("showcase-img").src = d.img;
     $("demo-url").textContent = d.url;
+    if ($("demo-avatar")) $("demo-avatar").textContent = d.avatar;
     $("demo-provider").textContent = d.provider;
     $("demo-provider-sub").textContent = d.providerSub;
-    $("demo-status-pill").textContent = d.status;
     $("demo-client-name").textContent = d.client;
     $("demo-work-type").textContent = d.workType;
     $("demo-last-date").textContent = d.lastDate;
@@ -107,28 +129,78 @@ const CONFIG = {
   $("prev-niche").addEventListener("click", cycle);
   $("next-niche").addEventListener("click", cycle);
 
-  document.querySelectorAll(".pref-chip").forEach(function (chip) {
+  // Dagdeel kiezen
+  document.querySelectorAll("#pref-options .pref-chip").forEach(function (chip) {
     chip.addEventListener("click", function () {
       pref = chip.getAttribute("data-pref");
-      document.querySelectorAll(".pref-chip").forEach(function (o) {
+      document.querySelectorAll("#pref-options .pref-chip").forEach(function (o) {
         o.classList.toggle("selected", o === chip);
         o.setAttribute("aria-pressed", o === chip ? "true" : "false");
       });
     });
   });
 
+  // Werkdagen kiezen
+  document.querySelectorAll(".portal-day-chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var on = !chip.classList.contains("selected");
+      chip.classList.toggle("selected", on);
+      chip.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  });
+
+  function buildDemoVoorkeur() {
+    var dagen = [];
+    document.querySelectorAll(".portal-day-chip.selected").forEach(function (c) {
+      dagen.push(c.getAttribute("data-day"));
+    });
+    if (dagen.length > 0 && dagen.length < 5) {
+      return pref + " (" + dagen.join(", ") + ")";
+    }
+    return pref;
+  }
+
+  function buildDemoOpmerking() {
+    var contact = $("demo-contact") ? $("demo-contact").value.trim() : "";
+    var note = $("demo-note") ? $("demo-note").value.trim() : "";
+    var parts = [];
+    if (contact) parts.push("Contact: " + contact);
+    if (note) parts.push(note);
+    return parts.join(" | ");
+  }
+
   $("demo-confirm-btn").addEventListener("click", function () {
     var d = DEMO[active];
-    var note = $("demo-note").value.trim() || "Geen bijzonderheden";
+    var voorkeur = buildDemoVoorkeur();
+    var opmerking = buildDemoOpmerking();
     var now = new Date().toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit" });
+
     formState.style.display = "none";
     successState.classList.add("visible");
+
+    if (statusPill) {
+      statusPill.textContent = "✓ Aangemeld";
+      statusPill.classList.add("is-ok");
+    }
+    if (actionTitle) actionTitle.textContent = "Aanmelding ontvangen";
+    if (actionSub) actionSub.textContent = "Uw klant hoeft op dit moment niets meer te doen.";
+
+    if ($("demo-r-pref")) $("demo-r-pref").textContent = voorkeur;
+    if ($("demo-r-note-row") && $("demo-r-note")) {
+      if (opmerking) {
+        $("demo-r-note").textContent = opmerking;
+        $("demo-r-note-row").hidden = false;
+      } else {
+        $("demo-r-note-row").hidden = true;
+      }
+    }
+
     badge.textContent = "Nieuwe planaanvraag (" + now + ")";
     preview.textContent =
       "Klant:          " + d.client + "\n" +
       "Werkzaamheden:  " + d.workType + "\n" +
-      "Voorkeur:       " + pref + "\n" +
-      "Opmerking:      " + note + "\n" +
+      "Voorkeur:       " + voorkeur + "\n" +
+      "Opmerking:      " + (opmerking || "Geen bijzonderheden") + "\n" +
       "Status:         Bevestigd via unieke reactivatielink\n" +
       "Actie planner:  Inplannen in eerstvolgende regioronde.";
   });
