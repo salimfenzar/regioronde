@@ -2,18 +2,17 @@ const CONFIG = {
   werknaam: "RegioRonde",
   sublabelRegel1: "Onderhoud & Inspectie",
   sublabelRegel2: "Klantreactivatie",
-  telefoonWeergave: "06 - 48640646",
-  whatsappNummer: "31648640646",
+  telefoonWeergave: "06 - 45272813",
+  whatsappNummer: "31645272813",
   email: "info@regioronde.nl",
   vestigingsplaats: "Breda",
-  kvk: "",
+  kvk: "98758977",
   privacyUrl: "privacy.html"
 };
 
 (function () {
   var $ = function (id) { return document.getElementById(id); };
 
-  // 1. Configuratie invullen
   document.title = CONFIG.werknaam + " | Verlopen REOB- en SCIOS-klanten terug in uw planning";
   document.querySelectorAll("[data-bind]").forEach(function (el) {
     var v = CONFIG[el.getAttribute("data-bind")];
@@ -36,7 +35,6 @@ const CONFIG = {
     $("footer-privacy").hidden = false;
   }
 
-  // 2. Interactieve klantdemo (gesynchroniseerd met bevestig.html)
   var DEMO = {
     reob: {
       badge: "REOB · NEN 2559",
